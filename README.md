@@ -71,16 +71,15 @@ score and does not mean visitors caused 67.8% of occupancy.
 
 ## Repository Structure
 
-cisc7204-assignment-01/
-├── README.md
-├── requirements.txt
-├── Macao_reviewed.ipynb          # analysis notebook
-├── visitor-arrivals.xlsx
-├── hotel-occupancy.xlsx
-├── monthly_data_2024_2025.csv     # merged table written by the notebook
-└── images/
-├── monthly_trends.png
-└── arrivals_vs_occupancy.png
+    cisc7204-assignment-01/
+    ├── README.md
+    ├── requirements.txt
+    ├── Macao_reviewed.ipynb
+    ├── visitor-arrivals.xlsx
+    ├── hotel-occupancy.xlsx
+    └── images/
+        ├── monthly_trends.png
+        └── arrivals_vs_occupancy.png
 
 ## How to Run the Analysis
 
