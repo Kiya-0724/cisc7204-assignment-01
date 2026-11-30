@@ -70,3 +70,33 @@ score and does not mean visitors caused 67.8% of occupancy.
 
 ## Repository Structure
 
+cisc7204-assignment-01/
+├── README.md
+├── requirements.txt
+├── Macao_reviewed.ipynb          # analysis notebook
+├── visitor-arrivals.xlsx
+├── hotel-occupancy.xlsx
+├── monthly_data_2024_2025.csv     # merged table written by the notebook
+└── images/
+├── monthly_trends.png
+└── arrivals_vs_occupancy.png
+
+## How to Run the Analysis
+
+From this folder:
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/Kiya-0724/cisc7204-assignment-01.git
+cd cisc7204-assignment-01
+
+# 2. (Optional) create a virtual environment
+python -m venv .venv
+# Windows:  .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Launch the notebook and run Kernel → Restart & Run All
+jupyter notebook Macao_reviewed.ipynb
