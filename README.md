@@ -1,53 +1,72 @@
 # Monthly Visitor Arrivals and Hotel Room Occupancy in Macao, 2024–2025
-Data Science Project for CISC7204
+
+Data Science project for CISC7204 — exploring the association between monthly
+visitor arrivals and the average hotel room occupancy rate in Macao.
 
 ## Research Question
-Is there a statistically significant positive association between monthly visitor arrivals and the average hotel room occupancy rate in Macao from January 2024 to December 2025? Do months with more arrivals tend to have higher occupancy?
+
+Is there a statistically significant positive association between monthly
+visitor arrivals and the average hotel room occupancy rate in Macao from
+January 2024 to December 2025? Do months with more arrivals tend to have
+higher hotel occupancy?
 
 ## Dataset Source and Usage Permissions
-Two datasets are obtained from the Statistics and Census Service (DSEC), Government of the Macao SAR, open official public statistics.
 
-Visitor Arrivals: shturl.cc/TijcX03R6E0Qvpdu6aZYc4cONw03GxGG9vrhDIAL1ZIiQESHMtey22LJuIA6nU2psV
+The two source spreadsheets are open official public statistics published by
+the Statistics and Census Service (DSEC), Government of the Macao SAR. They are
+used here for academic study and non-commercial analysis only.
 
-Hotel Occupancy Rate: https://www.dsec.gov.mo/statistic.aspx?lang=en-us
+- Visitor arrivals: [DSEC visitor arrivals database](shturl.cc/gWc3OojdH08fwNOe7IfObQVe5WazQ6WHCXxKOeEmKovWO8x0jSya85ZYTv9Ykc727Mv
+- Hotel occupancy: [DSEC statistics portal](https://www.dsec.gov.mo/statistic.aspx?lang=en-us)
 
-Supplied source files:
-- visitor‑arrivals.xls : Monthly total visitor arrivals (number of persons)
-- hotel‑occupancy.xlsx : Monthly average hotel room occupancy rate (percentage %)
+Files included in this repository:
 
-Time filter: January 2024 - December 2025 (24-month observations). These are open official government statistics published by the Statistics and Census Service (DSEC) of Macao SAR. The data may be used for academic study and non-commercial analysis.
+- `visitor-arrivals.xlsx` — monthly total visitor arrivals (number of persons)
+- `hotel-occupancy.xlsx` — monthly average hotel room occupancy rate (%)
+- `monthly_data_2024_2025.csv` — merged 24-month table produced by the notebook
+
+Time filter: January 2024 – December 2025 (24 monthly observations).
 
 ## Methods and Tools
-Tools: Python, Pandas, Matplotlib, SciPy.
 
-1. Load original .xls / .xlsx spreadsheets.
-2. Parse date-month labels, filter records to 2024-01 to 2025-12.
-3. Merge two datasets by month, check missing values, duplicates and out-of-range entries.
-4. Compute descriptive statistics, Pearson correlation coefficient and two-sided p-value.
-5. Generate time-series dual-axis line chart and scatter plot with fitted regression line for visual exploration.
-6. Export two output figures (time-series chart and scatter plot) to the `images/` directory.
+**Tools:** Python, Pandas, NumPy, Matplotlib, SciPy, openpyxl, xlrd.
 
-## Key Findings and One Limitation
-### Key Findings
-After merging, 24 complete monthly records are obtained with no missing months. Monthly visitor arrivals range from 2528011 to 4219034 people. Hotel occupancy ranges from 82.8 % to 93.1 %. Both variables peak in August 2025.
+1. Load the two `.xlsx` spreadsheets and parse the month labels.
+2. Filter both series to January 2024 – December 2025 and merge by month.
+3. Check missing values, duplicates, valid occupancy range (0–100%) and
+   positive visitor counts.
+4. Compute descriptive statistics, Pearson correlation coefficient and
+   two-sided p-value, plus an optional fitted regression line.
+5. Produce a time-series dual-axis line chart and a scatter plot with the
+   fitted regression line.
+6. Export the two figures to the `images/` directory.
 
-Pearson correlation result: r = 0.823, n=24, p < 0.001, R² = 0.678. There exists a strong statistically significant positive association: months with higher visitor arrivals generally correspond to higher hotel room occupancy. 17 out of 23 month-to-month changes move in the same direction. Note that the two indicators do not move consistently for every single month.
+## Key Findings
 
-### Limitation
-This analysis shows correlation instead of causation. It does not control for confounding factors including seasonality, hotel room supply, special local events, and proportion of same-day visitors. Monthly time-series observations may also be autocorrelated.
+After merging, 24 complete monthly records are obtained with no missing months.
+Monthly visitor arrivals range from 2,528,011 to 4,219,034 persons, and hotel
+occupancy ranges from 82.8% to 93.1%. Both variables peak in August 2025.
 
-## Instructions for running the analysis
-```bash
-# 1. Clone this repository
-git clone https://github.com/Kiya-0724/data-science-project.git
-cd data-science-project
+- **Pearson r = 0.823**, n = 24, p = 7.86 × 10⁻⁷ (p < 0.001), R² = 0.678.
+- There is a strong, statistically significant positive association: months
+  with higher visitor arrivals generally correspond to higher occupancy.
+- 17 of 23 month-to-month changes move in the same direction; the two measures
+  do not move together in every single month.
 
-# 2. Install dependencies
-pip install -r requirements.txt
+### Visualizations
 
-# 3. Download source files from DSEC official website
-# Download visitor-arrivals.xls and hotel-occupancy.xlsx
-# Place the two downloaded files into this project root directory
+![Monthly trends of visitor arrivals and hotel occupancy](images/monthly_trends.png)
 
-# 4. Launch jupyter notebook and run analysis
-jupyter notebook analysis.ipynb
+![Scatter plot of arrivals versus occupancy with fitted line](images/arrivals_vs_occupancy.png)
+
+## Limitation
+
+This analysis shows **correlation, not causation**. It does not control for
+seasonality, hotel room supply, special local events, or the proportion of
+same-day visitors. Monthly time-series observations may also be autocorrelated,
+and the p-value assumes independent observations. The in-sample R² describes
+the fit within these 24 observations; it is not an out-of-sample prediction
+score and does not mean visitors caused 67.8% of occupancy.
+
+## Repository Structure
+
