@@ -16,7 +16,8 @@ The two source spreadsheets are open official public statistics published by
 the Statistics and Census Service (DSEC), Government of the Macao SAR. They are
 used here for academic study and non-commercial analysis only.
 
-- Visitor arrivals: [DSEC visitor arrivals database](shturl.cc/gWc3OojdH08fwNOe7IfObQVe5WazQ6WHCXxKOeEmKovWO8x0jSya85ZYTv9Ykc727Mv
+- Visitor arrivals: [DSEC visitor arrivals database](shturl.cc/9REv8eiScHz1bWzy3g6fM5Oqhq0daOcXq9ta0KWJR2FtoiqBqNffCEkFskWpT4iTUi
+
 - Hotel occupancy: [DSEC statistics portal](https://www.dsec.gov.mo/statistic.aspx?lang=en-us)
 
 Files included in this repository:
